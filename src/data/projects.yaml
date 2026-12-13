@@ -1,6 +1,6 @@
 projects:
   - title: "adrianvillanueva.com"
-    description: "My personal site and its open-source code: a home for my writing, experiments, and projects, built with Astro."
+    description: "My personal site and its open-source code: a home for my writing, experiments, and projects."
     imgSrc: "logo.png"
     group: "Experiments & Open Source"
     categories: ["Web"]
@@ -8,22 +8,21 @@ projects:
     repoUrl: "https://github.com/adrianvillanueva997/adrianvillanueva.com"
 
   - title: "Tecnofreak.net"
-    description: "A customer’s website that I actively maintain as a freelance engineer."
+    description: "A customer’s website I refactored from Wordpress into a more modern stack."
     imgSrc: "logo.png"
     group: "Client Work"
-    categories: ["Web", "Freelancing", "Ongoing"]
+    categories: ["Fullstack", "Freelance", "Ongoing"]
     isOpenSource: false
     href: "https://tecnofreak.net"
 
-  - title: "Zenthos"
-    description: "An ongoing exploration of embedded Rust and the path from sensing on constrained devices to processing and observing edge data."
+  - title: "Liruma"
+    description: "An ongoing exploration of embedded Rust and the path from sensing on constrained devices to processing and observing edge data and other experiments."
 
     imgSrc: "logo.png"
     group: "Experiments & Open Source"
     categories: ["iot", "rust", "mlops"]
     isOpenSource: true
-    repoUrl: "https://github.com/adrianvillanueva997/zenthos"
-
+    repoUrl: "https://github.com/adrianvillanueva997/liruma
   - title: "Shinigami"
     description: "A closed-source Telegram service that converts shared links into referral links, stores performance data in PostgreSQL, and visualizes it in Grafana dashboards."
     imgSrc: "shinigami.png"
