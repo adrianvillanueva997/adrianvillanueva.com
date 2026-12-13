@@ -1,3 +1,4 @@
+# syntax=docker/dockerfile:1
 FROM ghcr.io/typst/typst:0.14.2 AS resume-builder
 WORKDIR /resume
 COPY resume/ .
@@ -12,27 +13,23 @@ RUN typst compile cv.typ cv.pdf
 
 FROM node:26.14.0-bookworm-slim AS base
 
-FROM base as builder
-RUN apt-get update && apt-get install --no-install-recommends curl make ca-certificates -y
-
-RUN curl -fsSL https://d2lang.com/install.sh -o /tmp/d2install.sh && \
-  sh /tmp/d2install.sh && \
-  rm /tmp/d2install.sh
-
+FROM base AS builder
 WORKDIR /app
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 
-# 5. Install with increased memory
-RUN npm install --global pnpm && pnpm install --frozen-lockfile
+RUN npm install --global pnpm@12.26.0
+RUN --mount=type=cache,target=/root/.local/share/pnpm/store pnpm install --frozen-lockfile
 COPY . .
 COPY --from=resume-builder /resume/cv.pdf public/resume.pdf
-RUN pnpm run build && \
+RUN pnpm exec astro build && \
   find /app/dist -type f -name "*.svg" -exec chmod 644 {} \;
 
 FROM nginx:1.31.10-trixie AS production
 
 COPY nginx.conf /etc/nginx/nginx.conf
-COPY --from=builder /app/dist /usr/share/nginx/html
-EXPOSE 80
-CMD ["nginx", "-g", "daemon off;"]
+COPY --link --from=builder /app/dist /usr/share/nginx/html
+USER nginx
+EXPOSE 8080
+ENTRYPOINT ["nginx"]
+CMD ["-g", "daemon off;"]

@@ -3,7 +3,6 @@ import sitemap from "@astrojs/sitemap";
 import { pluginLineNumbers } from "@expressive-code/plugin-line-numbers";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
-import d2 from "astro-d2";
 import expressiveCode from "astro-expressive-code";
 import icon from "astro-icon";
 import robotsTxt from "astro-robots-txt";
@@ -20,14 +19,7 @@ export default defineConfig({
 		"/photography": "https://avm.photography",
 	},
 
-	integrations: [
-		expressiveCode(),
-		mdx(),
-		sitemap(),
-		d2({ output: "static/diagrams" }),
-		robotsTxt(),
-		icon(),
-	],
+	integrations: [expressiveCode(), mdx(), sitemap(), robotsTxt(), icon()],
 	vite: {
 		plugins: [
 			tailwindcss(),
