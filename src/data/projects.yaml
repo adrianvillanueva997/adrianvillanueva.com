@@ -1,14 +1,23 @@
 projects:
   - title: "adrianvillanueva.com"
-    description: "The source and working surface for my writing, experiments, and personal projects."
+    description: "My personal site and its open-source code: a home for my writing, experiments, and projects, built with Astro."
     imgSrc: "logo.png"
     group: "Experiments & Open Source"
     categories: ["Web"]
     isOpenSource: true
     repoUrl: "https://github.com/adrianvillanueva997/adrianvillanueva.com"
 
+  - title: "Tecnofreak.net"
+    description: "A customer’s website that I actively maintain as a freelance engineer."
+    imgSrc: "logo.png"
+    group: "Client Work"
+    categories: ["Web", "Freelancing", "Ongoing"]
+    isOpenSource: false
+    href: "https://tecnofreak.net"
+
   - title: "Zenthos"
-    description: "An ongoing exploration of IoT, firmware, MLOps, and data-platform design, built around Rust and constrained devices."
+    description: "An ongoing exploration of embedded Rust and the path from sensing on constrained devices to processing and observing edge data."
+
     imgSrc: "logo.png"
     group: "Experiments & Open Source"
     categories: ["iot", "rust", "mlops"]
@@ -16,7 +25,7 @@ projects:
     repoUrl: "https://github.com/adrianvillanueva997/zenthos"
 
   - title: "Shinigami"
-    description: "A referral-link automation service for Telegram with performance tracking, PostgreSQL storage, and Grafana dashboards."
+    description: "A closed-source Telegram service that converts shared links into referral links, stores performance data in PostgreSQL, and visualizes it in Grafana dashboards."
     imgSrc: "shinigami.png"
     group: "Client Work"
     categories: ["Telegram", "Python", "Postgres", "Freelancing"]
