@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#1b1c19"/><stop offset=".58" stop-color="#4e352b"/><stop offset="1" stop-color="#9b5b40"/></linearGradient>
+    <pattern id="grain" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 0h1v1H0zM3 4h1v1H3z" fill="#ba9b72" opacity=".28"/><path d="M4 1h1v1H4z" fill="#10110f" opacity=".7"/></pattern>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5L5 0" stroke="#9e8b68" stroke-width=".6" opacity=".5"/></pattern>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h640v400H0z"/>
+  <circle cx="425" cy="119" r="84" fill="#c17b4c"/>
+  <circle cx="440" cy="109" r="77" fill="#322923"/>
+  <circle cx="425" cy="119" r="88" stroke="#bd815a" stroke-opacity=".55"/>
+  <path d="M0 220L48 198 77 210 132 163 166 194 211 171 260 213 305 176 359 205 404 172 449 217 495 179 540 201 594 161 640 207V400H0Z" fill="#403b30"/>
+  <path d="M0 248L52 223 91 241 152 210 206 249 251 221 295 243 347 212 397 252 455 224 511 246 566 215 640 239V400H0Z" fill="#292d25"/>
+  <path d="M0 292L69 270 129 292 181 264 251 283 318 258 379 285 451 265 520 288 579 266 640 279V400H0Z" fill="#1e211b"/>
+  <!-- A remote industrial station, imagined rather than copied from a game. -->
+  <g stroke="#82765b" stroke-width="1.2" stroke-linejoin="round">
+    <path d="M88 306V146L185 112 273 155V306Z" fill="#35382d"/>
+    <path d="M185 112V306H273V155Z" fill="#282b23"/>
+    <path d="M79 146L185 104 282 151 273 155 185 112 88 146Z" fill="#55513e"/>
+    <path d="M103 162L168 140V200L103 216Z" fill="#111711"/>
+    <path d="M113 172L156 158M113 183L148 173M113 194L157 182" stroke="#b5a477"/>
+    <path d="M103 234L168 219V293H103Z" fill="url(#hatch)"/>
+    <path d="M200 146L258 174V293H200Z" fill="url(#hatch)"/>
+    <path d="M206 169L252 191M206 183L252 205M206 197L252 219M206 211L252 233M206 225L252 247M206 239L252 261M206 253L252 275"/>
+    <path d="M126 131V72H133V128M109 87H150M116 79H143" fill="none"/>
+    <path d="M273 265L338 229 398 255V310H273Z" fill="#32372b"/>
+    <path d="M338 229V310H398V255Z" fill="#252920"/>
+    <path d="M283 271L329 246V300H283Z" fill="url(#hatch)"/>
+    <path d="M348 259L389 276M348 269L389 286M348 279L389 296"/>
+    <path d="M78 306H281L296 318H62Z M56 320H407M45 326H420"/>
+    <path d="M502 283V189L519 172 536 189V283Z" fill="#272920"/>
+    <path d="M519 172V283M493 284H545M487 290H551"/>
+    <path d="M570 289V238H582V289M576 238V208M563 221H589"/>
+  </g>
+  <g fill="#da8152"><path d="M111 222h9v4h-9zM128 218h9v4h-9zM288 264h7v4h-7zM127 70h5v4h-5zM574 206h4v4h-4z"/></g>
+  <path d="M0 344L63 329 139 345 215 328 298 348 369 330 436 347 510 329 573 342 640 325V400H0Z" fill="#151812"/>
+  <g stroke="#5a5340" stroke-width=".9"><path d="M16 362L84 351 140 365M188 371L262 347 321 362M350 367L419 350 474 367M503 370L580 347 629 361M24 386L113 377M234 387L287 379M433 387L505 378"/></g>
+  <path fill="url(#grain)" d="M0 0h640v400H0z"/>
+  <g stroke="#ae9674" stroke-width="1" opacity=".7"><path d="M13 33V13H33M607 13H627V33M13 367V387H33M607 387H627V367"/></g>
+</svg>
