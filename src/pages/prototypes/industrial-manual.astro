@@ -1,0 +1,162 @@
+---
+import BaseHead from "@/components/BaseHead.astro";
+import "@/styles/industrial-manual-prototype.css";
+
+const links = [
+	{ href: "/projects", label: "Work", detail: "Engineering projects" },
+	{ href: "/resume", label: "Résumé", detail: "Experience" },
+	{ href: "/writing", label: "Writing", detail: "Articles and notes" },
+	{ href: "/about", label: "About", detail: "Beyond engineering" },
+	{ href: "/now", label: "Now", detail: "Current interests" },
+	{ href: "/contact", label: "Contact", detail: "Get in touch" },
+];
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title="Industrial Manual — design exploration" description="An isolated personal homepage design exploration." noindex={true} />
+	</head>
+	<body>
+		<a href="#manual-intro" class="skip-link">Skip to introduction</a>
+		<main id="manual-stage" class="manual-preview masthead-home" data-variant="black">
+			<header class="manual-header">
+				<a class="manual-mark" href="/" aria-label="Adrian Villanueva Martinez — home">AVM<span>.</span>01</a>
+				<span class="manual-context">Personal site <span aria-hidden="true">/</span> Japan</span>
+			</header>
+
+			<div class="manual-layout">
+				<section id="manual-intro" class="manual-intro" aria-labelledby="manual-title" tabindex="-1">
+					<div class="manual-hero-copy">
+						<p class="manual-kicker">Software engineer</p>
+						<h1 id="manual-title"><span>Adrian</span><span>Villanueva</span><span>Martinez<span class="manual-period">.</span></span></h1>
+						<p class="manual-statement">I build data infrastructure, tools for engineers, and systems.</p>
+					</div>
+					<div class="manual-art" aria-hidden="true">
+						<!-- Small original marks: no background scenes, religious iconography, or copied game assets. -->
+						<svg class="manual-iron-mark" viewBox="0 0 160 160" fill="none" focusable="false">
+							<g stroke="currentColor" stroke-width="1.2" stroke-linejoin="round">
+								<path d="M24 58L80 30L136 58V103L80 131L24 103Z M24 58L80 86L136 58M80 86V131"/>
+								<path d="M30 67L74 89V120L30 98Z M86 89L130 67V98L86 120Z"/>
+								<path d="M35 77L69 94M35 84L69 101M35 91L69 108M91 94L125 77M91 101L125 84M91 108L125 91"/>
+								<path d="M35 58L80 36L125 58L80 80Z M46 58L80 41L114 58L80 75Z"/>
+								<path d="M16 105V126H45M115 126H144V105M16 55V34H45M115 34H144V55" opacity=".5"/>
+							</g>
+							<path d="M76 55L80 53L84 55V61L80 63L76 61Z" fill="var(--manual-accent)"/>
+						</svg>
+						<svg class="manual-black-mark" viewBox="0 0 160 160" focusable="false">
+							<!-- An abstract speaker/coil relief: concentric cuts, angular ribs, and negative space. -->
+							<g fill="none" stroke="currentColor" stroke-linejoin="bevel">
+								<path d="M80 13L127 35L148 80L127 125L80 147L33 125L12 80L33 35Z" stroke-width="1.2"/>
+								<path d="M80 22L120 41L139 80L120 119L80 138L40 119L21 80L40 41Z" stroke-width="2.5"/>
+								<path d="M80 31L113 47L129 80L113 113L80 129L47 113L31 80L47 47Z" stroke-width="1"/>
+								<circle cx="80" cy="80" r="37" stroke-width="5"/>
+								<circle cx="80" cy="80" r="29" stroke-width="1.2"/>
+								<path d="M80 43L94 65L117 80L94 95L80 117L66 95L43 80L66 65Z" stroke-width="1.6"/>
+								<circle cx="80" cy="80" r="15" stroke-width="2"/>
+							</g>
+							<g fill="currentColor">
+								<path d="M80 15L86 32L80 27L74 32Z M145 80L128 86L133 80L128 74Z M80 145L74 128L80 133L86 128Z M15 80L32 74L27 80L32 86Z"/>
+								<path d="M34 36L55 44L47 53Z M126 36L113 53L105 44Z M126 124L105 116L113 107Z M34 124L47 107L55 116Z"/>
+							</g>
+							<circle cx="80" cy="80" r="6" fill="var(--manual-accent)"/>
+						</svg>
+						<svg class="manual-signal-mark" viewBox="0 0 160 160" fill="none" focusable="false">
+							<!-- Original abstract floor plan; a nod to classic FPS automaps, not an actual level. -->
+							<g stroke="currentColor" stroke-width="1.6" stroke-linejoin="miter">
+								<path d="M15 18H64V42H98V18H143V61H121V104H143V142H94V118H63V142H15V96H39V64H15Z"/>
+								<path d="M25 28H54V52H108V28H133V51H111V114H133V132H104V108H53V132H25V106H49V54H25Z" opacity=".65"/>
+								<path d="M64 64H96V96H64Z M64 72H49M96 88H111M72 64V52M88 96V108" opacity=".75"/>
+								<path d="M15 8H143M8 18V142M15 152H143M152 18V142" stroke-dasharray="2 5" opacity=".35"/>
+							</g>
+							<path d="M75 80H85M80 75V85" stroke="var(--manual-accent)" stroke-width="2" transform="rotate(45 80 80)"/>
+						</svg>
+					</div>
+				</section>
+
+				<nav class="manual-nav" aria-label="Explore the site">
+					{links.map(({ href, label, detail }) => (
+						<a href={href}>
+							<span class="manual-link-copy">
+								<span class="manual-link-label">{label}</span>
+								<span class="manual-link-detail">{detail}</span>
+							</span>
+							<span class="manual-arrow" aria-hidden="true">↗</span>
+						</a>
+					))}
+				</nav>
+			</div>
+
+			<footer class="manual-footer">
+				<span>Independent personal website</span>
+				<div>
+					<a href="https://github.com/adrianvillanueva997">GitHub <span aria-hidden="true">↗</span></a>
+					<a href="https://metalops.dev/">MetalOps <span aria-hidden="true">↗</span></a>
+				</div>
+			</footer>
+		</main>
+
+		<nav class="proto-picker" aria-label="Prototype variants" data-position="top" hidden>
+			<span class="proto-picker-highlight" aria-hidden="true"></span>
+			<button type="button" class="proto-picker-item" data-active aria-current="true">Black Manual</button>
+			<button type="button" class="proto-picker-item">Iron Press</button>
+			<button type="button" class="proto-picker-item">Brutal Signal</button>
+		</nav>
+
+		<script>
+			const stage = document.querySelector<HTMLElement>("#manual-stage");
+			const picker = document.querySelector<HTMLElement>(".proto-picker");
+			const highlight = picker?.querySelector<HTMLElement>(".proto-picker-highlight");
+			const items = Array.from(picker?.querySelectorAll<HTMLButtonElement>(".proto-picker-item") ?? []);
+			const variants = ["black", "iron", "signal"];
+			let current = 0;
+
+			function moveHighlight() {
+				const item = items[current];
+				if (!highlight || !item) return;
+				highlight.style.width = item.offsetWidth + "px";
+				highlight.style.transform = "translateX(" + item.offsetLeft + "px)";
+			}
+
+			function setActive(index: number) {
+				if (!stage || index < 0 || index >= variants.length) return;
+				current = index;
+				stage.dataset.variant = variants[index];
+				items.forEach((item, i) => {
+					item.toggleAttribute("data-active", i === index);
+					if (i === index) item.setAttribute("aria-current", "true");
+					else item.removeAttribute("aria-current");
+				});
+				moveHighlight();
+				const url = new URL(location.href);
+				url.searchParams.set("v", String(index + 1));
+				history.replaceState(null, "", url);
+			}
+
+			if (stage && picker && highlight && items.length === variants.length) {
+				picker.hidden = false;
+				document.documentElement.classList.add("manual-picker-ready");
+				const requested = Number(new URLSearchParams(location.search).get("v"));
+				setActive(Number.isInteger(requested) && requested >= 1 && requested <= variants.length ? requested - 1 : 0);
+				items.forEach((item, i) => item.addEventListener("click", () => setActive(i)));
+				window.addEventListener("resize", moveHighlight);
+				document.fonts.ready.then(moveHighlight);
+				window.addEventListener("keydown", (event) => {
+					const target = event.target;
+					if (target instanceof HTMLElement && (target.matches("input, textarea, select") || target.isContentEditable)) return;
+					if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || event.defaultPrevented) return;
+					let next: number | undefined;
+					if (/^[1-3]$/.test(event.key)) next = Number(event.key) - 1;
+					else if (event.key === "ArrowRight") next = (current + 1) % variants.length;
+					else if (event.key === "ArrowLeft") next = (current - 1 + variants.length) % variants.length;
+					if (next !== undefined) {
+						event.preventDefault();
+						setActive(next);
+						if (target instanceof HTMLElement && picker.contains(target)) items[next]?.focus();
+					}
+				});
+				requestAnimationFrame(() => requestAnimationFrame(() => picker.setAttribute("data-ready", "")));
+			}
+		</script>
+	</body>
+</html>
