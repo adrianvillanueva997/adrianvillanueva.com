@@ -46,9 +46,9 @@ spacing:
 
 ## Overview
 
-**Creative North Star: "Personal terminal"**
+**Creative North Star: "Engineer’s Outpost"**
 
-The site is a personal digital space: direct, individual, and grounded in the character of a terminal. Pixel lettering and a restrained dark palette support the work and personal material rather than turning the site into a generic corporate portfolio.
+The site is a personal digital space: direct, individual, and grounded in the character of a terminal. Industrial retro computing, classic DOOM/Quake environments and subtle psychedelic doom-metal atmosphere inform original artwork, not interface gimmicks. Pixel lettering and a restrained dark palette support the work and personal material rather than turning the site into a generic corporate portfolio.
 
 **Key Characteristics:**
 - Dark, flat surfaces with warm light text and an ember accent.
@@ -62,11 +62,11 @@ Charcoal surfaces set a quiet foundation; ivory provides primary text and ember 
 
 ## Typography
 
-Silkscreen is the display and compact navigation face, with IBM Plex Mono as its fallback. IBM Plex Mono is the body and code face. Global headings use a 1.2 line height and -0.025em letter spacing, with `clamp(2.2rem, 5vw, 4rem)` for h1 and `clamp(1.6rem, 3vw, 2.5rem)` for h2. Page-specific headings override these values: the homepage heading uses `clamp(34px, 6.6vw, 88px)`, 1.14 line height and -0.06em letter spacing, changing to `clamp(29px, 10vw, 60px)` at 640px and below. Small uppercase labels commonly use 10px type with 1.5 line height; homepage navigation and footer text use 12px.
+Silkscreen is the display and compact navigation face, with IBM Plex Mono as its fallback. IBM Plex Mono is the body and code face. Global headings use a 1.2 line height and -0.025em letter spacing, with `clamp(2.2rem, 5vw, 4rem)` for h1 and `clamp(1.6rem, 3vw, 2.5rem)` for h2. Page-specific headings override these values: the homepage heading uses `clamp(30px, 4.3vw, 58px)`, 1.14 line height and -0.06em letter spacing, changing to `clamp(27px, 8vw, 44px)` at 640px and below. Small uppercase labels commonly use 10px type with 1.5 line height; homepage navigation and footer text use 12px.
 
 ## Layout
 
-The shared content width is 1120px. Interior navigation uses a centered container with 24px side margins, reduced to 16px at 640px and below. The homepage fills at least the dynamic viewport height, with a generous intro and a six-column navigation grid that becomes two columns at 640px. Interior layouts may differ by page; preserve their established content hierarchy.
+The shared content width is 1120px. Interior navigation uses a centered container with 24px side margins, reduced to 16px at 640px and below. The homepage fills at least the dynamic viewport height, with a generous two-column intro and an original industrial landscape illustration. The six-column navigation becomes three columns at 900px and two at 640px; the intro and the two supporting notes stack at 640px. Interior layouts may differ by page; preserve their established content hierarchy.
 
 ## Elevation & Depth
 
@@ -100,3 +100,15 @@ Code blocks use a darker secondary surface, a one-pixel border, and 20px padding
 ### Don't:
 - **Don't** turn the personal site into a generic corporate portfolio.
 - **Don't** replace the established flat, square visual language with ornamental shadows or rounded surfaces without a deliberate design decision.
+
+## Industrial Doom art direction
+
+- Original industrial stations, rocky terrain, eclipse silhouettes, weathered materials and restrained dither textures. Keep olive and dusty brown within artwork, not global UI tokens.
+- Classic DOOM and Quake may inform architecture, pixel detail and material palette; doom metal informs atmosphere and monumental landscapes. Do not reuse proprietary game assets or album artwork.
+- Avoid crosses, religious imagery, weapons, faux HUD statistics, flicker, sound effects, or game terminology for ordinary navigation.
+- The homepage must lead with Adrian’s name, engineering focus and direct navigation. Artwork is decorative, with intrinsic dimensions and an empty alt attribute. Supporting notes link to real destinations.
+- Keep targets stationary. Use CSS-first, 120–150ms hover/press feedback, a strong ease-out for small arrow motion, fine-pointer hover gating, visible keyboard focus, and reduced-motion support. Never animate page entry for decoration.
+- Preserve the existing personal voice, routes and interior pages. MetalOps remains a separate purple/doom editorial identity.
+- Verify 320, 375, 768, 1024 and 1440px widths; test navigation, keyboard focus, reduced motion, long text and layout stability before merge.
+
+Interaction reference: [Emil Kowalski’s design engineering skill](https://github.com/emilkowalski/skills/tree/main/skills/emil-design-eng).
