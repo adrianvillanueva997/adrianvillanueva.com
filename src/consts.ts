@@ -1,7 +1,8 @@
 export const SITE_TITLE = "Adrian Villanueva Martinez";
 export const SITE_DESCRIPTION =
-	"Software engineer based in Tokyo, specializing in data infrastructure, systems, and solving interesting problems.";
+	"Software engineer in Tokyo working on data infrastructure, distributed systems, developer tooling and reliable platforms.";
 export const SITE_URL = "https://adrianvillanueva.com";
+export const SITE_HOME_TITLE = "Adrian Villanueva Martinez | Software Engineer";
 export const SITE_AUTHOR = "Adrian Villanueva Martinez";
 export const SITE_KEYWORDS = [
 	"Software Engineer",
@@ -25,7 +26,7 @@ export type NavItem =
 	| { label: string; children: { label: string; href: string }[] };
 
 export const NAV_ITEMS: NavItem[] = [
-	{ label: "Blog", href: "/blog" },
+	{ label: "Writing", href: "/writing/" },
 	{ label: "Projects", href: "/projects" },
 	{
 		label: "Personal",

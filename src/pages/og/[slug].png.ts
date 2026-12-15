@@ -23,7 +23,7 @@ const pages: Record<string, { title: string; description: string }> = {
 	projects: { title: "Work", description: "Systems, tools, and experiments" },
 	resume: { title: "Résumé", description: "Experience, skills, and education" },
 	writing: {
-		title: "MetalOps",
+		title: "Writing / metalops",
 		description: "Technical writing by Adrian Villanueva",
 	},
 	music: {
@@ -127,7 +127,7 @@ export const GET: APIRoute = async ({ params }) => {
 	return new Response(new Uint8Array(png), {
 		headers: {
 			"Content-Type": "image/png",
-			"Cache-Control": "public, max-age=31536000, immutable",
+			"Cache-Control": "public, max-age=3600",
 		},
 	});
 };
