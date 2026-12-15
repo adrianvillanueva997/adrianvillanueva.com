@@ -14,7 +14,7 @@ const current = Astro.url.pathname.replace(/\/$/, "") || "/";
 	<div class="site-header-inner">
 		<a class="site-mark" href="/" aria-label="Adrian Villanueva Martinez — home">AVM.01</a>
 		<nav aria-label="Primary navigation">
-			{links.map(({ label, href }) => <a href={href} aria-current={current === href ? "page" : undefined}>{label}</a>)}
+			{links.map(({ label, href }) => <a href={`${href}/`} aria-current={current === href ? "page" : undefined}>{label}</a>)}
 		</nav>
 	</div>
 </header>
