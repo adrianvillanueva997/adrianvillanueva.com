@@ -1,8 +1,52 @@
-# TODO: Replace these placeholders with a project you can share publicly.
-skip: true
-title: "TODO: Project title"
-context: "TODO: Company or project context"
-problem: "TODO: What problem did you solve?"
-contribution: "TODO: What did you personally design or build?"
-design: "TODO: What technical decisions and trade-offs did you make?"
-outcome: "TODO: What changed as a result?"
+# Public summaries only; employer examples use existing résumé details.
+cases:
+  - id: self-service-data-platform
+    title: Self-service data platform
+    context: Professional work · Woven by Toyota
+    problem: Teams needed governed data sharing and simpler data product onboarding.
+    contribution: I led development of self-service provisioning for Kafka topics, access control groups and data product registration, and created onboarding guides.
+    design: AWS and Databricks underpin the cloud-native data mesh. Automated provisioning and consistent conventions support self-service.
+    outcome: The platform was adopted company-wide and self-service reduced onboarding friction. Quantitative impact is not disclosed here.
+    technologies: [AWS, Databricks, Kafka, Platform engineering]
+    evidence:
+      - label: Professional experience
+        href: /resume/
+  - id: kafka-ingestion-sdk
+    title: A multi-language Kafka ingestion SDK
+    context: Professional work · Woven by Toyota
+    problem: Real-time ingestion needed to support applications written in different languages.
+    contribution: I developed a Kafka ingestion SDK with a Rust core and Python, Java, TypeScript and Go bindings.
+    design: A common Rust implementation is exposed through language-specific bindings rather than separate implementations for each language.
+    outcome: The SDK was deployed across the organization for real-time ingestion. Internal performance metrics are not disclosed here.
+    technologies: [Rust, Kafka, Python, Java, TypeScript, Go]
+    evidence:
+      - label: Professional experience
+        href: /resume/
+  - id: fail2ban-parser
+    title: Parsing Fail2Ban logs with Rust
+    context: Open-source systems engineering
+    problem: Raw log lines make event queries and comparisons across jails cumbersome.
+    contribution: I built a Rust library that transforms log lines into typed records using composable parsers.
+    design: Optional fields accommodate log format variations. The iterator API exposes per-line errors; optional Rayon processing explores parallelism.
+    outcome: The library exposes structured records and is published on crates.io. The article links to code, the Python package and benchmark tracking.
+    technologies: [Rust, winnow, Rayon, Parsing]
+    evidence:
+      - label: Technical article
+        href: https://metalops.dev/blog/fail2ban-log-parser-intro/
+      - label: Source code
+        href: https://github.com/adrianvillanueva997/fail2ban-log-parser
+      - label: Rust crate
+        href: https://crates.io/crates/fail2ban-log-parser-core
+  - id: photography-pipeline
+    title: A data pipeline for photography
+    context: Personal project · Data engineering
+    problem: RAW photo publishing involved repetitive conversion, resizing, metadata extraction and catalog maintenance.
+    contribution: I built a Python CLI that extracts EXIF data, generates responsive AVIF variants and produces YAML collections for Astro.
+    design: Separate modules handle metadata, conversion and catalog generation. An incremental workflow processes new files; conversion uses libvips through pyvips.
+    outcome: The core preparation and cataloging workflow is automated. Parallel processing and automatic CDN uploads are described as future work.
+    technologies: [Python, libvips, AVIF, Astro, Data engineering]
+    evidence:
+      - label: Technical article
+        href: https://metalops.dev/blog/data-engineering-for-photo-editing/
+      - label: Photography portfolio
+        href: https://avm.photography/

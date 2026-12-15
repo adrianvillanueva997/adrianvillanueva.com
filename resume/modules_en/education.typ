@@ -9,7 +9,7 @@
 #cv-entry(
   title: [Bachelor’s Degree in Computer Science],
   society: [Universidad Europea de Madrid],
-  date: [2015 – 2022],
+  date: [2015 – 2021],
   location: [Spain],
   logo: image("../src/logos/uem.jpg"),
   description: list(

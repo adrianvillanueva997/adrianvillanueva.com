@@ -17,8 +17,8 @@ Adrian Villanueva Martinez is a software engineer working on data infrastructure
 
 ## Further work requiring owner input
 
-- Verify résumé facts and synchronize the PDF and web sources. The education year differs: resume.yaml lists 2020 while resume/modules_en/education.typ lists 2022. Do not choose a date without confirmation.
-- Develop one or two public case studies: problem, constraints, individual contribution, technical tradeoffs and verified impact. The selected-work.yaml template is still a placeholder; do not publish it as evidence.
+- Verify résumé facts and synchronize the PDF and web sources. The owner confirmed graduation in 2021; both sources now specify 2015–2021.
+- Develop one or two public case studies: problem, constraints, individual contribution, technical tradeoffs and verified impact. The case studies are grounded in the public résumé and published technical articles; review employer-related wording before publication.
 - Review Now page freshness manually. Keep personal writing authentic; do not sanitize or rewrite it solely for SEO.
 - Confirm whether public client sites should be listed and obtain permission where needed. Do not imply ownership of them.
 - Maintain cross-links between the personal identity, metalops, public repositories and professional profile. Keep the digital garden and photography site distinct.

@@ -1,0 +1,41 @@
+---
+import { readFileSync } from "node:fs";
+import { load } from "js-yaml";
+type CaseStudy = { id: string; title: string; context: string; problem: string; contribution: string; design: string; outcome: string; technologies: string[]; evidence: { label: string; href: string }[] };
+const { cases } = load(readFileSync("src/data/selected-work.yaml", "utf8")) as { cases: CaseStudy[] };
+---
+<section class="selected-work" aria-labelledby="case-studies-title">
+	<h2 id="case-studies-title">Engineering case studies</h2>
+	<p class="intro">Selected problems, my contributions and the engineering decisions behind the work.</p>
+	{cases.map((study) => (
+		<article id={study.id} class="case-study">
+			<p class="context">{study.context}</p>
+			<h3>{study.title}</h3>
+			<dl>
+				<div><dt>Problem</dt><dd>{study.problem}</dd></div>
+				<div><dt>Contribution</dt><dd>{study.contribution}</dd></div>
+				<div><dt>Design</dt><dd>{study.design}</dd></div>
+				<div><dt>Outcome</dt><dd>{study.outcome}</dd></div>
+			</dl>
+			<p class="technologies">{study.technologies.join(" · ")}</p>
+			<nav aria-label={`Evidence for ${study.title}`}>
+				{study.evidence.map(({ label, href }) => <a href={href}>{label} ↗</a>)}
+			</nav>
+		</article>
+	))}
+</section>
+<style>
+	.selected-work { border-top: 1px solid var(--border-color); margin-bottom: 64px; }
+	h2 { margin: 24px 0 12px; font: 500 clamp(25px, 3vw, 36px)/1.15 var(--font-body); }
+	.intro { max-width: 65ch; color: var(--text-secondary); margin-bottom: 32px; }
+	.case-study { padding: 30px 0; border-top: 1px solid var(--border-color); scroll-margin-top: 24px; }
+	.context, dt, .technologies { color: var(--sand); font: 400 11px/1.5 "Silkscreen", var(--font-mono); text-transform: uppercase; }
+	h3 { margin: 10px 0 22px; font: 500 clamp(24px, 3vw, 34px)/1.15 var(--font-body); }
+	dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 36px; margin: 0; }
+	dt { margin-bottom: 8px; }
+	dd { margin: 0; color: var(--text-secondary); line-height: 1.65; }
+	.technologies { margin: 22px 0 16px; color: var(--text-muted); }
+	nav { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+	nav a { color: var(--text-primary); text-decoration: underline; text-underline-offset: 4px; }
+	@media (max-width: 640px) { dl { grid-template-columns: 1fr; gap: 18px; } }
+</style>

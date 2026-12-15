@@ -18,9 +18,10 @@ type Experience = {
 type Resume = {
 	personal: { summary: string };
 	experience: Experience[];
+	education: { institution: string; degree: string; location: string; startDate: string; endDate: string }[];
 	skills: Record<string, string[]>;
 };
-const { personal, experience, skills } = load(readFileSync(join(process.cwd(), "src/data/resume.yaml"), "utf8")) as Resume;
+const { personal, experience, education, skills } = load(readFileSync(join(process.cwd(), "src/data/resume.yaml"), "utf8")) as Resume;
 const formatDate = (date: string) => date === "Present" ? date : new Intl.DateTimeFormat("en", { month: "short", year: "numeric" }).format(new Date(`${date}-01T00:00:00`));
 ---
 
@@ -54,6 +55,10 @@ const formatDate = (date: string) => date === "Present" ? date : new Intl.DateTi
 
 			<p>For public examples of my engineering work, explore my <a href="/projects/">projects</a> and <a href="/writing/">technical writing</a>.</p>
 
+			<section aria-labelledby="education-title">
+				<h2 id="education-title">Education</h2>
+				{education.map((item) => <article class="experience-entry"><p class="date">{item.startDate} — {item.endDate}</p><div><h3>{item.degree}</h3><p class="company">{item.institution} / {item.location}</p></div></article>)}
+			</section>
 			<section class="capabilities" aria-labelledby="capabilities-title">
 				<h2 id="capabilities-title">Capabilities</h2>
 				<dl>{Object.entries(skills).map(([group, values]) => <div><dt>{group}</dt><dd>{values.join(" · ")}</dd></div>)}</dl>

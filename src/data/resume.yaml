@@ -59,7 +59,7 @@ education:
     degree: "Bachelor's in Computer Science"
     location: "Madrid, Spain"
     startDate: "2015"
-    endDate: "2020"
+    endDate: "2021"
 
 skills:
   languages: ["Python", "TypeScript", "Rust", "Java", "SQL", "Go", "Bash", "C"]
