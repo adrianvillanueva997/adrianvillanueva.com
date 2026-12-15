@@ -1,4 +1,4 @@
-import { SITE_AUTHOR, SITE_DESCRIPTION, SITE_TITLE, SITE_URL, SOCIAL_LINKS } from "../consts.ts";
+import { PERSON, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "../consts.ts";
 
 export function canonicalPath(path: string): string {
 	const normalized = path.replace(/\/+$/, "");
@@ -20,17 +20,18 @@ type Page = {
 
 export function buildIdentityGraph({ path, title, description, image, article }: Page) {
 	const home = `${SITE_URL}/`;
-	const personId = `${home}#person`;
+	const personId = PERSON.id;
 	const websiteId = `${home}#website`;
 	const url = new URL(canonicalPath(path), home).href;
 	const person = {
 		"@type": "Person",
 		"@id": personId,
-		name: SITE_AUTHOR,
-		url: home,
-		jobTitle: "Software Engineer",
+		name: PERSON.name,
+		alternateName: PERSON.alternateName,
+		url: PERSON.url,
+		jobTitle: PERSON.jobTitle,
 		description: SITE_DESCRIPTION,
-		sameAs: [SOCIAL_LINKS.github, SOCIAL_LINKS.linkedin],
+		sameAs: [PERSON.profiles.github, PERSON.profiles.linkedin],
 	};
 	const website = {
 		"@type": "WebSite",

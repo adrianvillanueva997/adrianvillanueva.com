@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import identity from "../public/identity/v1.json" with { type: "json" };
 import { buildIdentityGraph, canonicalPath, serializeJsonLd } from "../src/utils/seo.ts";
 
 const site = "https://adrianvillanueva.com/";
@@ -31,4 +32,18 @@ test("JSON-LD escapes script-like content", () => {
 	const serialized = serializeJsonLd(graph);
 	assert.ok(!serialized.includes("<"));
 	assert.deepEqual(JSON.parse(serialized), graph);
+});
+
+
+test("public identity document is the canonical person source", () => {
+	const { person, schemaVersion, revision } = identity;
+	assert.equal(schemaVersion, 1);
+	assert.ok(Number.isSafeInteger(revision) && revision > 0);
+	assert.equal(person.id, new URL("#person", person.url).href);
+	const graph = buildIdentityGraph({ ...page, path: "/about/" })["@graph"];
+	assert.equal(graph[0]["@id"], person.id);
+	assert.equal(graph[0].name, person.name);
+	assert.equal(graph[0].jobTitle, person.jobTitle);
+	assert.equal(graph[0].alternateName, person.alternateName);
+	assert.deepEqual(graph[0].sameAs, [person.profiles.github, person.profiles.linkedin]);
 });

@@ -1,9 +1,12 @@
-export const SITE_TITLE = "Adrian Villanueva Martinez";
+import identity from "../public/identity/v1.json" with { type: "json" };
+
+export const PERSON = identity.person;
+export const SITE_TITLE = PERSON.name;
 export const SITE_DESCRIPTION =
 	"Software engineer in Tokyo working on data infrastructure, distributed systems, developer tooling and reliable platforms.";
-export const SITE_URL = "https://adrianvillanueva.com";
-export const SITE_HOME_TITLE = "Adrian Villanueva Martinez | Software Engineer";
-export const SITE_AUTHOR = "Adrian Villanueva Martinez";
+export const SITE_URL = PERSON.url.replace(/\/$/, "");
+export const SITE_HOME_TITLE = `${PERSON.name} | ${PERSON.jobTitle}`;
+export const SITE_AUTHOR = PERSON.name;
 export const SITE_KEYWORDS = [
 	"Software Engineer",
 	"Cloud Native",
@@ -43,7 +46,7 @@ export const NAV_ITEMS: NavItem[] = [
 ];
 
 export const SOCIAL_LINKS = {
-	github: "https://github.com/adrianvillanueva997",
-	linkedin: "https://www.linkedin.com/in/adrian-villanueva-martinez/",
+	github: PERSON.profiles.github,
+	linkedin: PERSON.profiles.linkedin,
 	email: "adrian.villanueva.martinez@outlook.com",
 };

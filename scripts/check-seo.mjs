@@ -4,6 +4,8 @@ import { join } from "node:path";
 
 const root = "dist";
 const origin = "https://adrianvillanueva.com";
+const identity = JSON.parse(readFileSync("public/identity/v1.json", "utf8"));
+assert.deepEqual(JSON.parse(readFileSync(join(root, "identity/v1.json"), "utf8")), identity);
 const routes = ["", "about", "contact", "now", "projects", "resume", "writing", "music", "uses"];
 function htmlAt(route) {
 	const path = join(root, route, "index.html");
@@ -33,7 +35,9 @@ for (const route of routes) {
 	const graph = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)].map(m => JSON.parse(m[1])).find(data => data["@graph"]);
 	assert.ok(graph, `Identity graph: ${route}`);
 	assert.equal(graph["@graph"].filter(node => node["@type"] === "WebSite").length, 1);
-	assert.ok(graph["@graph"].some(node => node["@id"] === `${origin}/#person`));
+	const person = graph["@graph"].find(node => node["@id"] === identity.person.id);
+	assert.equal(person?.name, identity.person.name);
+	assert.deepEqual(person?.sameAs, [identity.person.profiles.github, identity.person.profiles.linkedin]);
 }
 for (const route of ["blog", "404", "404.html", "photography"]) {
 	assert.ok(!sitemap.includes(`<loc>${origin}/${route}/</loc>`) && !sitemap.includes(`<loc>${origin}/${route}</loc>`), `Unexpected sitemap URL: ${route}`);
