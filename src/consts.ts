@@ -1,4 +1,4 @@
-import identity from "../public/identity/v1.json" with { type: "json" };
+import identity from "./data/identity.v1.json" with { type: "json" };
 
 export const PERSON = identity.person;
 export const SITE_TITLE = PERSON.name;

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import identity from "../public/identity/v1.json" with { type: "json" };
+import identity from "../src/data/identity.v1.json" with { type: "json" };
 import { buildIdentityGraph, canonicalPath, serializeJsonLd } from "../src/utils/seo.ts";
 
 const site = "https://adrianvillanueva.com/";

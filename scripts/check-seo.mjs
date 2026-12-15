@@ -4,7 +4,7 @@ import { join } from "node:path";
 
 const root = "dist";
 const origin = "https://adrianvillanueva.com";
-const identity = JSON.parse(readFileSync("public/identity/v1.json", "utf8"));
+const identity = JSON.parse(readFileSync("src/data/identity.v1.json", "utf8"));
 assert.deepEqual(JSON.parse(readFileSync(join(root, "identity/v1.json"), "utf8")), identity);
 const routes = ["", "about", "contact", "now", "projects", "resume", "writing", "music", "uses"];
 function htmlAt(route) {
