@@ -21,10 +21,7 @@ test("one person and website identity are reused on all pages", () => {
 	assert.deepEqual(home.slice(0, 2), about.slice(0, 2));
 	assert.equal(about[2]["@type"], "ProfilePage");
 	assert.deepEqual(about[2].mainEntity, { "@id": `${site}#person` });
-	assert.deepEqual(home[0].sameAs, [
-		"https://github.com/adrianvillanueva997",
-		"https://www.linkedin.com/in/adrian-villanueva-martinez/",
-	]);
+	assert.deepEqual(home[0].sameAs, [identity.person.profiles.github, identity.person.profiles.linkedin]);
 });
 
 test("JSON-LD escapes script-like content", () => {

@@ -26,7 +26,7 @@ for (const route of routes) {
 	const expected = `${origin}/${route ? route + "/" : ""}`;
 	assert.equal(attr(canonical, "href"), expected, `Canonical: ${route}`);
 	assert.ok(meta(html, "description"), `Description: ${route}`);
-	assert.equal(meta(html, "og:site_name"), "Adrian Villanueva Martinez");
+	assert.equal(meta(html, "og:site_name"), identity.person.name);
 	const image = new URL(meta(html, "og:image"));
 	assert.equal(image.origin, origin);
 	const png = readFileSync(join(root, decodeURIComponent(image.pathname)));

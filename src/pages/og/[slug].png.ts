@@ -2,19 +2,20 @@ import { readFile } from "node:fs/promises";
 import { Resvg } from "@resvg/resvg-js";
 import type { APIRoute, GetStaticPaths } from "astro";
 import satori from "satori";
+import { PERSON } from "../../consts";
 
 const pages: Record<string, { title: string; description: string }> = {
 	index: {
-		title: "Adrian Villanueva Martinez",
-		description: "Software engineer · Data infrastructure & systems · Tokyo",
+		title: PERSON.name,
+		description: `${PERSON.jobTitle} · Data infrastructure & systems · Tokyo`,
 	},
 	about: {
 		title: "About",
-		description: "Adrian Villanueva Martinez · Software engineer",
+		description: `${PERSON.name} · ${PERSON.jobTitle}`,
 	},
 	contact: {
 		title: "Contact",
-		description: "Get in touch with Adrian Villanueva Martinez",
+		description: `Get in touch with ${PERSON.name}`,
 	},
 	now: {
 		title: "Now",

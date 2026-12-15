@@ -1,4 +1,5 @@
 ---
+import { PERSON } from "@/consts";
 const links = [
 	{ label: "Work", href: "/projects" },
 	{ label: "Writing", href: "/writing" },
@@ -12,7 +13,7 @@ const current = Astro.url.pathname.replace(/\/$/, "") || "/";
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header class="site-header">
 	<div class="site-header-inner">
-		<a class="site-mark" href="/" aria-label="Adrian Villanueva Martinez — home">AVM.01</a>
+		<a class="site-mark" href="/" aria-label={`${PERSON.name} — home`}>AVM.01</a>
 		<nav aria-label="Primary navigation">
 			{links.map(({ label, href }) => <a href={`${href}/`} aria-current={current === href ? "page" : undefined}>{label}</a>)}
 		</nav>
