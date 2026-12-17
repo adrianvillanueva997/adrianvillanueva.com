@@ -2,19 +2,20 @@ import { readFile } from "node:fs/promises";
 import { Resvg } from "@resvg/resvg-js";
 import type { APIRoute, GetStaticPaths } from "astro";
 import satori from "satori";
+import { PERSON } from "../../consts";
 
 const pages: Record<string, { title: string; description: string }> = {
 	index: {
-		title: "Adrian Villanueva Martinez",
-		description: "Software engineer · Data infrastructure & systems · Tokyo",
+		title: PERSON.name,
+		description: `${PERSON.jobTitle} · Data infrastructure & systems · Tokyo`,
 	},
 	about: {
 		title: "About",
-		description: "Adrian Villanueva Martinez · Software engineer",
+		description: `${PERSON.name} · ${PERSON.jobTitle}`,
 	},
 	contact: {
 		title: "Contact",
-		description: "Get in touch with Adrian Villanueva Martinez",
+		description: `Get in touch with ${PERSON.name}`,
 	},
 	now: {
 		title: "Now",
@@ -23,7 +24,7 @@ const pages: Record<string, { title: string; description: string }> = {
 	projects: { title: "Work", description: "Systems, tools, and experiments" },
 	resume: { title: "Résumé", description: "Experience, skills, and education" },
 	writing: {
-		title: "MetalOps",
+		title: "Writing / metalops",
 		description: "Technical writing by Adrian Villanueva",
 	},
 	music: {
@@ -127,7 +128,7 @@ export const GET: APIRoute = async ({ params }) => {
 	return new Response(new Uint8Array(png), {
 		headers: {
 			"Content-Type": "image/png",
-			"Cache-Control": "public, max-age=31536000, immutable",
+			"Cache-Control": "public, max-age=3600",
 		},
 	});
 };

@@ -1,13 +1,17 @@
+---
+import { PERSON } from "@/consts";
+const nameParts = PERSON.name.split(" ");
+---
 <main id="main-content" class="retro-home masthead-home">
 	<header class="retro-header">
-		<a href="/" aria-label="Adrian Villanueva Martinez — home">AVM<span>.</span>01</a>
+		<a href="/" aria-label={`${PERSON.name} — home`}>AVM<span>.</span>01</a>
 		<p>Software engineer</p>
 		<p>Independent site</p>
 	</header>
 
 	<section class="retro-intro" aria-labelledby="hero-title">
 		<div class="retro-copy">
-			<h1 id="hero-title">Adrian<br />Villanueva<br />Martinez<span>.</span></h1>
+			<h1 id="hero-title">{nameParts.map((part, index) => <>{index > 0 && <br />}{part}</>)}<span>.</span></h1>
 			<p class="statement">I build data infrastructure, tools for engineers, and systems.</p>
 		</div>
 		<figure class="retro-art" aria-hidden="true">
@@ -16,15 +20,15 @@
 	</section>
 
 	<nav class="retro-nav" aria-label="Explore the site">
-		<a href="/projects">Work <span aria-hidden="true">↗</span></a>
-		<a href="/resume">Résumé <span aria-hidden="true">↗</span></a>
-		<a href="/writing">Writing <span aria-hidden="true">↗</span></a>
-		<a href="/about">About <span aria-hidden="true">↗</span></a>
-		<a href="/now">Now <span aria-hidden="true">↗</span></a>
-		<a href="/contact">Contact <span aria-hidden="true">↗</span></a>
+		<a href="/projects/">Work <span aria-hidden="true">↗</span></a>
+		<a href="/resume/">Résumé <span aria-hidden="true">↗</span></a>
+		<a href="/writing/">Writing <span aria-hidden="true">↗</span></a>
+		<a href="/about/">About <span aria-hidden="true">↗</span></a>
+		<a href="/now/">Now <span aria-hidden="true">↗</span></a>
+		<a href="/contact/">Contact <span aria-hidden="true">↗</span></a>
 	</nav>
 	<footer class="retro-footer">
-		<span>Adrian Villanueva Martinez</span>
+		<span>{PERSON.name}</span>
 		<a href="https://metalops.dev/">Writing at metalops <span aria-hidden="true">↗</span></a>
 	</footer>
 </main>

@@ -23,7 +23,12 @@ export default defineConfig({
 	integrations: [
 		expressiveCode(),
 		mdx(),
-		sitemap(),
+		sitemap({
+			filter: (page) => {
+				const path = new URL(page).pathname.replace(/\/$/, "");
+				return !["/404", "/404.html", "/blog", "/photography"].includes(path) && !path.startsWith("/og/");
+			},
+		}),
 		d2({ output: "static/diagrams" }),
 		robotsTxt(),
 		icon(),

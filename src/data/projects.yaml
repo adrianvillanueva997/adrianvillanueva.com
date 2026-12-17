@@ -7,13 +7,21 @@ projects:
     isOpenSource: true
     repoUrl: "https://github.com/adrianvillanueva997/adrianvillanueva.com"
 
-  - title: "Zenthos"
+  - title: "metalops"
+    description: "My independent engineering publication, with technical articles and practical research from bare metal to distributed systems."
+    group: "Experiments & Open Source"
+    categories: ["Systems", "Infrastructure", "Technical writing"]
+    isOpenSource: true
+    href: "https://metalops.dev"
+    repoUrl: "https://github.com/metalops-dev/web"
+
+  - title: "Liruma"
     description: "An ongoing exploration of IoT, firmware, MLOps, and data-platform design, built around Rust and constrained devices."
     imgSrc: "logo.png"
     group: "Experiments & Open Source"
     categories: ["iot", "rust", "mlops"]
     isOpenSource: true
-    repoUrl: "https://github.com/adrianvillanueva997/zenthos"
+    repoUrl: "https://github.com/adrianvillanueva997/Liruma"
 
   - title: "Shinigami"
     description: "A referral-link automation service for Telegram with performance tracking, PostgreSQL storage, and Grafana dashboards."
