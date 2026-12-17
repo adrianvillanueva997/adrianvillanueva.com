@@ -3,7 +3,6 @@ import sitemap from "@astrojs/sitemap";
 import { pluginLineNumbers } from "@expressive-code/plugin-line-numbers";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
-import d2 from "astro-d2";
 import expressiveCode from "astro-expressive-code";
 import icon from "astro-icon";
 import robotsTxt from "astro-robots-txt";
@@ -26,10 +25,12 @@ export default defineConfig({
 		sitemap({
 			filter: (page) => {
 				const path = new URL(page).pathname.replace(/\/$/, "");
-				return !["/404", "/404.html", "/blog", "/photography"].includes(path) && !path.startsWith("/og/");
+				return (
+					!["/404", "/404.html", "/blog", "/photography"].includes(path) &&
+					!path.startsWith("/og/")
+				);
 			},
 		}),
-		d2({ output: "static/diagrams" }),
 		robotsTxt(),
 		icon(),
 	],

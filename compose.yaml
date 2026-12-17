@@ -5,7 +5,7 @@ services:
       - proxy
 
     ports:
-      - target: 80
+      - target: 8080
         mode: ingress
 
     labels:
@@ -19,7 +19,7 @@ services:
       - traefik.http.routers.adrianvillanueva-https.tls.certresolver=letsencrypt
       - traefik.http.routers.adrianvillanueva-https.tls=true
       - traefik.http.routers.adrianvillanueva-https.entrypoints=https
-      - "traefik.http.services.adrianvillanueva.loadbalancer.server.port=80"
+      - "traefik.http.services.adrianvillanueva.loadbalancer.server.port=8080"
       - traefik.docker.network=proxy
 
     deploy:
