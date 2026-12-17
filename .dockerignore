@@ -25,7 +25,10 @@ Thumbs.db
 # Git
 .git/
 .gitignore
-.github/
+.github/*
+!.github/workflows/
+.github/workflows/*
+!.github/workflows/pull_request.yml
 
 # Docker
 Dockerfile

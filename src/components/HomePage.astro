@@ -1,22 +1,26 @@
+---
+import { PERSON } from "@/consts";
+const lastSpace = PERSON.name.lastIndexOf(" ");
+---
 <main id="main-content" class="retro-home">
 	<header class="retro-header">
-		<a href="/" aria-label="Adrian Villanueva Martinez — home">AVM.01</a>
+		<a href="/" aria-label={`${PERSON.name} — home`}>AVM.01</a>
 		<p>Software engineer</p>
 		<p>Independent site</p>
 	</header>
 
 	<section class="retro-intro" aria-labelledby="hero-title">
 		<p class="kicker">Personal site</p>
-		<h1 id="hero-title">Adrian Villanueva<br />Martinez</h1>
+		<h1 id="hero-title">{lastSpace > 0 ? <>{PERSON.name.slice(0, lastSpace)}<br />{PERSON.name.slice(lastSpace + 1)}</> : PERSON.name}</h1>
 		<p class="statement">I build data infrastructure, tools for engineers, and systems.</p>
 	</section>
 
 	<nav class="retro-nav" aria-label="Explore the site">
-		<a href="/projects">Work <span>↗</span></a>
-		<a href="/resume">Résumé <span>↗</span></a>
-		<a href="/writing">Writing <span>↗</span></a>
-		<a href="/about">About <span>↗</span></a>
-		<a href="/now">Now <span>↗</span></a>
-		<a href="/contact">Contact <span>↗</span></a>
+		<a href="/projects/">Work <span>↗</span></a>
+		<a href="/resume/">Résumé <span>↗</span></a>
+		<a href="/writing/">Writing <span>↗</span></a>
+		<a href="/about/">About <span>↗</span></a>
+		<a href="/now/">Now <span>↗</span></a>
+		<a href="/contact/">Contact <span>↗</span></a>
 	</nav>
 </main>

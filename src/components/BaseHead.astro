@@ -3,13 +3,8 @@ import type { ImageMetadata } from "astro";
 // Import the global.css file here so that it is included on
 // all pages through the use of the <BaseHead /> component.
 import FallbackImage from "@/assets/logo.png";
-import {
-	SITE_AUTHOR,
-	SITE_DESCRIPTION,
-	SITE_KEYWORDS,
-	SITE_TITLE,
-	SITE_URL,
-} from "@/consts";
+import { SITE_AUTHOR, SITE_TITLE } from "@/consts";
+import { buildIdentityGraph, canonicalPath, serializeJsonLd } from "@/utils/seo";
 import "@/styles/global.css";
 import "@/styles/retro-home.css";
 
@@ -28,15 +23,13 @@ interface Props {
 }
 
 const pathname = Astro.url.pathname;
-const normalizedPath =
-	pathname === "/" ? "/" : `${pathname.replace(/\/$/, "")}/`;
+const normalizedPath = canonicalPath(pathname);
 const canonicalURL = new URL(normalizedPath, Astro.site);
 
 const {
 	title,
 	description,
 	image = FallbackImage,
-	keywords = SITE_KEYWORDS,
 	article,
 	noindex = false,
 } = Astro.props;
@@ -59,7 +52,8 @@ const PAGE_OG_MAP: Record<string, string> = {
 const ogSlug = PAGE_OG_MAP[normalizedPath];
 const ogImage = ogSlug
 	? new URL(`/og/${ogSlug}.png`, Astro.site)
-	: new URL(image.src, Astro.site);
+	: noindex ? new URL("/og/index.png", Astro.site) : new URL(image.src, Astro.site);
+const graph = buildIdentityGraph({ path: normalizedPath, title, description, image: ogImage.href, article });
 ---
 
 <!-- Global Metadata -->
@@ -89,18 +83,18 @@ const ogImage = ogSlug
 <meta name="generator" content={Astro.generator} />
 
 <!-- Canonical URL -->
-<link rel="canonical" href={canonicalURL} />
+{!noindex && <link rel="canonical" href={canonicalURL} />}
 
 <!-- Primary Meta Tags -->
 <title>{fullTitle}</title>
 <meta name="title" content={fullTitle} />
 <meta name="description" content={description} />
 <meta name="author" content={SITE_AUTHOR} />
-<meta name="keywords" content={keywords.join(', ')} />
+
 
 <!-- Robots -->
 <meta name="robots" content={noindex ? "noindex, follow" : "index, follow"} />
-<meta name="googlebot" content={noindex ? "noindex, follow" : "index, follow"} />
+
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content={article ? 'article' : 'website'} />
@@ -108,6 +102,8 @@ const ogImage = ogSlug
 <meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={ogImage} />
+<meta property="og:image:alt" content={title} />
+{(ogSlug || noindex) && <><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /></>}
 <meta property="og:site_name" content={SITE_TITLE} />
 <meta property="og:locale" content="en_US" />
 
@@ -141,57 +137,15 @@ const ogImage = ogSlug
 <meta name="twitter:title" content={fullTitle} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImage} />
-<meta name="twitter:creator" content="@adrianv5x" />
-<meta name="twitter:site" content="@adrianv5x" />
+<meta name="twitter:image:alt" content={title} />
+
 
 <!-- Additional SEO -->
 <meta name="format-detection" content="telephone=no" />
-<meta name="geo.region" content="JP-13" />
-<meta name="geo.placename" content="Tokyo" />
 
-<!-- JSON-LD Structured Data -->
-<script
-	type="application/ld+json"
-	set:html={JSON.stringify({
-		'@context': 'https://schema.org',
-		'@type': article ? 'BlogPosting' : 'WebSite',
-		'@id': canonicalURL.href,
-		url: canonicalURL.href,
-		name: fullTitle,
-		description: description,
-		author: {
-			'@type': 'Person',
-			name: SITE_AUTHOR,
-			url: SITE_URL,
-		},
-		...(article
-			? {
-					headline: title,
-					datePublished: article.publishedTime,
-					dateModified: article.modifiedTime || article.publishedTime,
-					image: ogImage.href,
-					keywords: article.tags?.join(', '),
-				}
-			: {
-					publisher: {
-						'@type': 'Person',
-						name: SITE_AUTHOR,
-					},
-				}),
-	})}
-/>
 
-<!-- Person Schema -->
-<script
-	type="application/ld+json"
-	set:html={JSON.stringify({
-		'@context': 'https://schema.org',
-		'@type': 'Person',
-		name: SITE_AUTHOR,
-		url: SITE_URL,
-		description: SITE_DESCRIPTION,
-	})}
-/>
+<!-- Linked identity and page structured data -->
+{!noindex && <script type="application/ld+json" set:html={serializeJsonLd(graph)} />}
 
 <!-- Plausible Analytics -->
 <script

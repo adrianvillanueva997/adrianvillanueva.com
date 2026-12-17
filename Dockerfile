@@ -27,7 +27,7 @@ COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN npm install --global pnpm && pnpm install --frozen-lockfile
 COPY . .
 COPY --from=resume-builder /resume/cv.pdf public/resume.pdf
-RUN pnpm run build && \
+RUN pnpm run build && pnpm test && node scripts/check-seo.mjs && \
   find /app/dist -type f -name "*.svg" -exec chmod 644 {} \;
 
 FROM nginx:1.31.10-trixie AS production

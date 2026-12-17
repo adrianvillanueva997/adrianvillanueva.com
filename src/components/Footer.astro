@@ -2,15 +2,15 @@
 import blockedPhoto from "@/assets/files/blocked.png";
 import bloqueoPhoto from "@/assets/files/bloqueo.png";
 import SpainBlock from "@/components/SpainBlock.astro";
-import { SOCIAL_LINKS } from "@/consts";
+import { PERSON, SOCIAL_LINKS } from "@/consts";
 ---
 <footer class="site-footer">
 	<div class="site-footer-inner">
 		<div class="footer-links">
-			<p>© {new Date().getFullYear()} Adrian Villanueva Martinez</p>
+			<p>© {new Date().getFullYear()} {PERSON.name}</p>
 			<nav aria-label="More links">
-				<a href="/music">Music</a>
-				<a href="/uses">Uses</a>
+				<a href="/music/">Music</a>
+				<a href="/uses/">Uses</a>
 				<a href={`mailto:${SOCIAL_LINKS.email}`}>Email</a>
 				<a href={SOCIAL_LINKS.github}>GitHub ↗</a>
 				<a href={SOCIAL_LINKS.linkedin}>LinkedIn ↗</a>

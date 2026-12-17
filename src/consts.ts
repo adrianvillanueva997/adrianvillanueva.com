@@ -1,8 +1,12 @@
-export const SITE_TITLE = "Adrian Villanueva Martinez";
+import identity from "./data/identity.v1.json" with { type: "json" };
+
+export const PERSON = identity.person;
+export const SITE_TITLE = PERSON.name;
 export const SITE_DESCRIPTION =
-	"Software engineer based in Tokyo, specializing in data infrastructure, systems, and solving interesting problems.";
-export const SITE_URL = "https://adrianvillanueva.com";
-export const SITE_AUTHOR = "Adrian Villanueva Martinez";
+	"Software engineer in Tokyo working on data infrastructure, distributed systems, developer tooling and reliable platforms.";
+export const SITE_URL = PERSON.url.replace(/\/$/, "");
+export const SITE_HOME_TITLE = `${PERSON.name} | ${PERSON.jobTitle}`;
+export const SITE_AUTHOR = PERSON.name;
 export const SITE_KEYWORDS = [
 	"Software Engineer",
 	"Cloud Native",
@@ -25,7 +29,7 @@ export type NavItem =
 	| { label: string; children: { label: string; href: string }[] };
 
 export const NAV_ITEMS: NavItem[] = [
-	{ label: "Blog", href: "/blog" },
+	{ label: "Writing", href: "/writing/" },
 	{ label: "Projects", href: "/projects" },
 	{
 		label: "Personal",
@@ -42,7 +46,7 @@ export const NAV_ITEMS: NavItem[] = [
 ];
 
 export const SOCIAL_LINKS = {
-	github: "https://github.com/adrianvillanueva997",
-	linkedin: "https://www.linkedin.com/in/adrian-villanueva-martinez/",
+	github: PERSON.profiles.github,
+	linkedin: PERSON.profiles.linkedin,
 	email: "adrian.villanueva.martinez@outlook.com",
 };
