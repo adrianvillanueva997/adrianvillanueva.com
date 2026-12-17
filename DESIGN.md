@@ -62,11 +62,11 @@ Charcoal surfaces set a quiet foundation; ivory provides primary text and ember 
 
 ## Typography
 
-Silkscreen is the display and compact navigation face, with IBM Plex Mono as its fallback. IBM Plex Mono is the body and code face. Global headings use a 1.2 line height and -0.025em letter spacing, with `clamp(2.2rem, 5vw, 4rem)` for h1 and `clamp(1.6rem, 3vw, 2.5rem)` for h2. Page-specific headings override these values: the homepage heading uses `clamp(34px, 6.6vw, 88px)`, 1.14 line height and -0.06em letter spacing, changing to `clamp(29px, 10vw, 60px)` at 640px and below. Small uppercase labels commonly use 10px type with 1.5 line height; homepage navigation and footer text use 12px.
+Silkscreen is the display and compact navigation face, with IBM Plex Mono as its fallback. IBM Plex Mono is the body and code face. Global headings use a 1.2 line height and -0.025em letter spacing, with `clamp(2.2rem, 5vw, 4rem)` for h1 and `clamp(1.6rem, 3vw, 2.5rem)` for h2. The homepage heading uses `clamp(38px, 6vw, 78px)`, changing to `clamp(30px, 8vw, 48px)` at 640px and below. Homepage navigation uses 12px Silkscreen.
 
 ## Layout
 
-The shared content width is 1120px. Interior navigation uses a centered container with 24px side margins, reduced to 16px at 640px and below. The homepage fills at least the dynamic viewport height, with a generous intro and a six-column navigation grid that becomes two columns at 640px. Interior layouts may differ by page; preserve their established content hierarchy.
+The shared content width is 1120px. Interior navigation uses a centered container with 24px side margins, reduced to 16px at 640px and below. The homepage pairs a large introduction with a restrained engraved industrial motif and a three-column navigation grid; the introduction stacks and the grid becomes two columns at 640px. The illustration evokes classic game environments without turning navigation into a game interface. Interior layouts may differ by page; preserve their established content hierarchy.
 
 ## Elevation & Depth
 
