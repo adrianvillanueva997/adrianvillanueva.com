@@ -18,8 +18,20 @@ function attr(tag, name) {
 function meta(html, name) {
 	return attr([...html.matchAll(/<meta\b[^>]*>/gi)].map(m => m[0]).find(tag => attr(tag, "name") === name || attr(tag, "property") === name), "content");
 }
+function sitemapLocs(xml) {
+	return [...xml.matchAll(/<loc>([^<]+)<\/loc>/gi)].map(m => m[1].trim());
+}
 const sitemap = readdirSync(root).filter(name => /^sitemap-\d+\.xml$/.test(name)).map(name => readFileSync(join(root, name), "utf8")).join("\n");
-assert.ok(sitemap.includes(origin), "Missing production sitemap entries");
+assert.ok(
+	sitemapLocs(sitemap).some(loc => {
+		try {
+			return new URL(loc).origin === origin;
+		} catch {
+			return false;
+		}
+	}),
+	"Missing production sitemap entries",
+);
 for (const route of routes) {
 	const html = htmlAt(route);
 	const canonical = [...html.matchAll(/<link\b[^>]*>/gi)].map(m => m[0]).find(tag => attr(tag, "rel") === "canonical");
