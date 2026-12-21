@@ -11,7 +11,7 @@ RUN mkdir -p /usr/share/fonts/truetype/custom && \
   fc-cache -fv
 RUN typst compile cv.typ cv.pdf
 
-FROM node:26.14.0-bookworm-slim AS base
+FROM node:26.15.0-bookworm-slim AS base
 
 FROM base AS builder
 WORKDIR /app
