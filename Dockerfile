@@ -11,7 +11,7 @@ RUN mkdir -p /usr/share/fonts/truetype/custom && \
   fc-cache -fv
 RUN typst compile cv.typ cv.pdf
 
-FROM node:26.15.0-bookworm-slim AS base
+FROM node:26.15.1-bookworm-slim AS base
 
 FROM base AS builder
 WORKDIR /app
@@ -25,7 +25,7 @@ COPY --from=resume-builder /resume/cv.pdf public/resume.pdf
 RUN pnpm run build && pnpm test && node scripts/check-seo.mjs && \
   find /app/dist -type f -name "*.svg" -exec chmod 644 {} \;
 
-FROM nginx:1.31.10-trixie AS production
+FROM nginx:1.31.11-trixie AS production
 
 COPY nginx.conf /etc/nginx/nginx.conf
 COPY --link --from=builder /app/dist /usr/share/nginx/html
