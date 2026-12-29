@@ -120,6 +120,9 @@
 		background-color 120ms ease,
 		color 120ms ease;
 }
+.retro-nav a.work-link:not(:hover):not(:active) {
+	background: #1b1c18;
+}
 .retro-nav a span {
 	transition:
 		transform 150ms ease,
@@ -151,7 +154,7 @@
 	}
 	.retro-nav a:hover span {
 		color: #8b3c28;
-		transform: translate(2px, -2px);
+		transform: translateX(2px);
 	}
 	.retro-footer a:hover,
 	.retro-header a:hover {

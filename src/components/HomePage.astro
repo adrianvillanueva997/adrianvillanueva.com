@@ -12,7 +12,7 @@ const nameParts = PERSON.name.split(" ");
 	<section class="retro-intro" aria-labelledby="hero-title">
 		<div class="retro-copy">
 			<h1 id="hero-title">{nameParts.map((part, index) => <>{index > 0 && <br />}{part}</>)}<span>.</span></h1>
-			<p class="statement">I build data infrastructure, tools for engineers, and systems.</p>
+			<p class="statement">I build data infrastructure, tools for engineers, and systems. This is also a home for my writing and the <a href="/music/">music I listen to</a>.</p>
 		</div>
 		<figure class="retro-art" aria-hidden="true">
 			<img src="/artwork/outpost.svg" alt="" width="360" height="360" />
@@ -20,12 +20,12 @@ const nameParts = PERSON.name.split(" ");
 	</section>
 
 	<nav class="retro-nav" aria-label="Explore the site">
-		<a href="/projects/">Work <span aria-hidden="true">↗</span></a>
-		<a href="/resume/">Résumé <span aria-hidden="true">↗</span></a>
-		<a href="/writing/">Writing <span aria-hidden="true">↗</span></a>
-		<a href="/about/">About <span aria-hidden="true">↗</span></a>
-		<a href="/now/">Now <span aria-hidden="true">↗</span></a>
-		<a href="/contact/">Contact <span aria-hidden="true">↗</span></a>
+		<a href="/projects/" class="work-link">Work <span aria-hidden="true">→</span></a>
+		<a href="/resume/">Résumé <span aria-hidden="true">→</span></a>
+		<a href="/writing/">Writing <span aria-hidden="true">→</span></a>
+		<a href="/about/">About <span aria-hidden="true">→</span></a>
+		<a href="/now/">Now / updates <span aria-hidden="true">→</span></a>
+		<a href="/contact/">Contact <span aria-hidden="true">→</span></a>
 	</nav>
 	<footer class="retro-footer">
 		<span>{PERSON.name}</span>
