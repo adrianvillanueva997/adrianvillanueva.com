@@ -1,6 +1,7 @@
 services:
   adrianvillanueva:
     image: ghcr.io/adrianvillanueva997/adrianvillanueva.com:latest
+    restart: unless-stopped
     networks:
       - proxy
 
