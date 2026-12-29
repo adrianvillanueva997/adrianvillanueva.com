@@ -3,7 +3,7 @@ import identity from "./data/identity.v1.json" with { type: "json" };
 export const PERSON = identity.person;
 export const SITE_TITLE = PERSON.name;
 export const SITE_DESCRIPTION =
-	"Software engineer in Tokyo working on data infrastructure, distributed systems, developer tooling and reliable platforms.";
+	"Software engineer in Tokyo sharing work on data infrastructure, systems and developer tools, alongside writing and personal interests.";
 export const SITE_URL = PERSON.url.replace(/\/$/, "");
 export const SITE_HOME_TITLE = `${PERSON.name} | ${PERSON.jobTitle}`;
 export const SITE_AUTHOR = PERSON.name;
