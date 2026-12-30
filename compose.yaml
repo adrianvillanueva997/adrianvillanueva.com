@@ -5,9 +5,8 @@ services:
     networks:
       - proxy
 
-    ports:
-      - target: 8080
-        mode: ingress
+    expose:
+      - 8080
 
     labels:
       - traefik.enable=true
